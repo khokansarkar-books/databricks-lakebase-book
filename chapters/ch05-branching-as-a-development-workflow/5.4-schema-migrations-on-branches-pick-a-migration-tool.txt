@@ -1,0 +1,4 @@
+migrations/
+  V001__create_shop_schema.sql
+  V002__add_order_public_id.sql
+  V003__add_loyalty_ledger.sql

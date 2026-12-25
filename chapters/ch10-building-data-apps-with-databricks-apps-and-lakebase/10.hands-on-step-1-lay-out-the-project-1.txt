@@ -1,0 +1,5 @@
+shopstream-app/
+  app.py            # routes from Section 10.5
+  db.py             # pool from Section 10.5
+  app.yaml          # option A from Section 10.3
+  requirements.txt

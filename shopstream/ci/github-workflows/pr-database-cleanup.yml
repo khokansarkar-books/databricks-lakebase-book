@@ -1,0 +1,17 @@
+name: PR database cleanup
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  delete-branch:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+    steps:
+      - uses: databricks/setup-cli@main
+      - run: |
+          databricks postgres delete-branch \
+            projects/shopstream/branches/ci-pr-${{ github.event.pull_request.number }} || true

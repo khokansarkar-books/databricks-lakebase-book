@@ -1,0 +1,3 @@
+projects/shopstream
+projects/shopstream/branches/production
+projects/shopstream/branches/production/endpoints/ep-primary

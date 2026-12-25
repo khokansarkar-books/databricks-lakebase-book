@@ -1,0 +1,17 @@
+# Mastering Databricks Lakebase, January 2027 edition
+# Section 10.3 Connecting an app to Lakebase, "Option B: set the details by hand"
+# As printed in the book. See ERRATA.md for corrections.
+
+env:
+  - name: PGHOST
+    value: "<endpoint host from the Connect dialog>"
+  - name: PGDATABASE
+    value: "databricks_postgres"
+  - name: PGUSER
+    value: "<the app's DATABRICKS_CLIENT_ID>"
+  - name: PGPORT
+    value: "5432"
+  - name: PGSSLMODE
+    value: "require"
+  - name: LAKEBASE_ENDPOINT
+    value: "projects/shopstream/branches/production/endpoints/<endpoint-id>"

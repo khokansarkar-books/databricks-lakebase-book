@@ -1,0 +1,7 @@
+# Section 10.3, option A: add the Lakebase database as an app resource named "postgres".
+# The resource sets PGHOST, PGDATABASE, PGUSER and PGPORT; the endpoint name comes from valueFrom.
+command: ["gunicorn", "app:app", "--bind", "0.0.0.0:8000", "--workers", "2"]
+
+env:
+  - name: LAKEBASE_ENDPOINT
+    valueFrom: postgres        # the resource key

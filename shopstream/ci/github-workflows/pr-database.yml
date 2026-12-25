@@ -1,0 +1,37 @@
+name: PR database
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  migrate-and-test:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      PGDATABASE: databricks_postgres
+      PGUSER: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      PGSSLMODE: require
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: databricks/setup-cli@main
+      - run: pip install "databricks-sdk>=0.89.0" "psycopg[binary,pool]" pytest
+
+      - name: Create a fresh database branch
+        run: python shopstream/scripts/ci_branch.py ${{ github.event.pull_request.number }}
+
+      - name: Run migrations
+        run: |
+          export PGPASSWORD=$(databricks postgres generate-database-credential \
+            "$ENDPOINT_NAME" --output json | jq -r .token)
+          for f in shopstream/migrations/V*.sql; do
+            echo "Applying $f"
+            psql -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Run tests
+        run: pytest shopstream/tests/
