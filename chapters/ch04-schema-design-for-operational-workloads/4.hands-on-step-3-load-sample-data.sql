@@ -16,4 +16,4 @@ SELECT 1 + (random() * 49999)::int,
        now() - random() * interval '365 days'
 FROM   generate_series(1, 500000);
 
-ANALYZE shop.customers, shop.orders;
+VACUUM (ANALYZE) shop.customers, shop.orders;   -- statistics, plus the visibility map for index-only scans

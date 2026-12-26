@@ -1,10 +1,12 @@
 # Errata and notes
 
-For *Mastering Databricks Lakebase*, January 2027 edition. Listings in [`chapters/`](chapters) are kept exactly as printed; the corrected code is in [`shopstream/`](shopstream). Corrections are also being made in the book itself, so later copies may already include them.
+For *Mastering Databricks Lakebase*, January 2027 edition. Listings in [`chapters/`](chapters) match the book as printed; the assembled, corrected code is in [`shopstream/`](shopstream).
+
+All nine corrections below were made in the book itself on 26 December 2026, and `chapters/` was updated to match. Copies bought before then still have the printed versions in the "Printed" column, so use this table if your copy differs from `chapters/`.
 
 ## Corrections to printed listings
 
-| Where | Printed | Correct | Corrected in |
+| Where | Printed (copies before 26 Dec 2026) | Correct | Also in |
 | --- | --- | --- | --- |
 | Section 14.3, `EXPLAIN ANALYZE` | `o.total` and `o.created_at` | `o.total_amount` and `o.placed_at`. The `shop.orders` columns from Chapter 4 are `total_amount` and `placed_at` | `shopstream/ops/postgres_troubleshooting.sql` |
 | Chapter 14 hands-on, Step 2 | `INSERT INTO shop.orders (customer_id, total, created_at)` | `(customer_id, total_amount, placed_at)` | (lab step, not in `shopstream/`) |

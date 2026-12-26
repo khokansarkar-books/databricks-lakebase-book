@@ -3,8 +3,8 @@
 -- As printed in the book. See ERRATA.md for corrections.
 
 EXPLAIN (ANALYZE, BUFFERS)
-SELECT o.order_id, o.total
+SELECT o.order_id, o.total_amount
 FROM   shop.orders o
 WHERE  o.customer_id = 42
-ORDER  BY o.created_at DESC
+ORDER  BY o.placed_at DESC
 LIMIT  20;
