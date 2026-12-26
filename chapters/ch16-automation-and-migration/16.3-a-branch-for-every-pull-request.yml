@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: databricks/setup-cli@main
       - name: Create branch if missing
-        env: { DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}, DATABRICKS_CLIENT_ID: ${{ secrets.CI_SP_ID }}, DATABRICKS_CLIENT_SECRET: ${{ secrets.CI_SP_SECRET }} }
+        env: { DATABRICKS_HOST: "${{ secrets.DATABRICKS_HOST }}", DATABRICKS_CLIENT_ID: "${{ secrets.CI_SP_ID }}", DATABRICKS_CLIENT_SECRET: "${{ secrets.CI_SP_SECRET }}" }
         run: |
           databricks postgres get-branch $PROJECT/branches/$BRANCH >/dev/null 2>&1 || \
           databricks postgres create-branch $PROJECT $BRANCH --json '{
@@ -38,5 +38,5 @@ jobs:
     steps:
       - uses: databricks/setup-cli@main
       - name: Delete branch
-        env: { DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}, DATABRICKS_CLIENT_ID: ${{ secrets.CI_SP_ID }}, DATABRICKS_CLIENT_SECRET: ${{ secrets.CI_SP_SECRET }} }
+        env: { DATABRICKS_HOST: "${{ secrets.DATABRICKS_HOST }}", DATABRICKS_CLIENT_ID: "${{ secrets.CI_SP_ID }}", DATABRICKS_CLIENT_SECRET: "${{ secrets.CI_SP_SECRET }}" }
         run: databricks postgres delete-branch $PROJECT/branches/$BRANCH || true
