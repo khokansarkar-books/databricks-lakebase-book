@@ -144,6 +144,12 @@ databricks apps delete shopstream-app
 
 Delete `shopstream-search-lab` and any synced tables you created when you have finished with them. Branches you create with a TTL expire on their own.
 
+## Enjoying the book?
+
+If this book or its code helped you, please consider leaving a short, honest review on Amazon. Reviews help other engineers find the book and help keep the series up to date.
+
+**[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0HV24RDYT)** · ⭐ Star this repository on GitHub
+
 ## Also in The Databricks Data and AI Engineering Series
 
 - [Databricks for Data Engineers](https://www.amazon.com/dp/B0HRVF55LK)
